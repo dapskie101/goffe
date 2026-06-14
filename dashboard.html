@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Goffe Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,700&display=swap" rel="stylesheet">
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+
+      body {
+        background: #f7f7f5;
+        font-family: 'Inter', sans-serif;
+        color: #1a1a1a;
+      }
+
+      /* NAVBAR */
+      .navbar {
+        background: #1a1a1a;
+        padding: 16px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .navbar-logo {
+        font-family: 'Fraunces', serif;
+        font-size: 22px;
+        font-weight: 700;
+        color: white;
+        letter-spacing: -1px;
+      }
+
+      .navbar-logo span { color: #555; }
+
+      .navbar-badge {
+        background: #2d6a4f;
+        color: white;
+        font-size: 12px;
+        font-weight: 500;
+        padding: 6px 14px;
+        border-radius: 100px;
+      }
+
+      /* MAIN */
+      .main {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 40px;
+      }
+
+      /* STATS */
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin-bottom: 32px;
+      }
+
+      .stat-card {
+        background: white;
+        border-radius: 20px;
+        padding: 24px;
+        border: 1px solid #f0f0f0;
+      }
+
+      .stat-card-label {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #bbb;
+        margin-bottom: 12px;
+      }
+
+      .stat-card-num {
+        font-family: 'Fraunces', serif;
+        font-size: 32px;
+        font-weight: 700;
+        color: #1a1a1a;
+        letter-spacing: -1px;
+        margin-bottom: 4px;
+      }
+
+      .stat-card-sub {
+        font-size: 12px;
+        color: #bbb;
+        font-weight: 300;
+      }
+
+      /* HEADER */
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+
+      .section-title {
+        font-family: 'Fraunces', serif;
+        font-size: 24px;
+        font-weight: 700;
+        color: #1a1a1a;
+        letter-spacing: -0.5px;
+      }
+
+      .btn-refresh {
+        background: #1a1a1a;
+        color: white;
+        border: none;
+        border-radius: 100px;
+        padding: 10px 20px;
+        font-size: 13px;
+        font-weight: 500;
+        font-family: 'Inter', sans-serif;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn-refresh:hover {
+        background: #333;
+        transform: translateY(-1px);
+      }
+
+      /* FILTER */
+      .filter-wrap {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 20px;
+      }
+
+      .filter-btn {
+        background: white;
+        border: 1px solid #f0f0f0;
+        border-radius: 100px;
+        padding: 8px 18px;
+        font-size: 13px;
+        font-weight: 500;
+        color: #888;
+        cursor: pointer;
+        font-family: 'Inter', sans-serif;
+        transition: all 0.2s;
+      }
+
+      .filter-btn:hover { border-color: #1a1a1a; color: #1a1a1a; }
+      .filter-btn.aktif {
+        background: #1a1a1a;
+        color: white;
+        border-color: #1a1a1a;
+      }
+
+      /* TABLE */
+      .table-wrap {
+        background: white;
+        border-radius: 20px;
+        border: 1px solid #f0f0f0;
+        overflow: hidden;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      thead {
+        background: #fafaf8;
+        border-bottom: 1px solid #f0f0f0;
+      }
+
+      th {
+        padding: 14px 20px;
+        text-align: left;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #bbb;
+      }
+
+      td {
+        padding: 16px 20px;
+        font-size: 14px;
+        color: #1a1a1a;
+        border-bottom: 1px solid #f5f5f5;
+        vertical-align: middle;
+      }
+
+      tr:last-child td { border-bottom: none; }
+
+      tr:hover td { background: #fafaf8; }
+
+      .order-id {
+        font-family: 'Fraunces', serif;
+        font-weight: 700;
+        font-size: 15px;
+        letter-spacing: -0.5px;
+      }
+
+      .order-items {
+        font-size: 13px;
+        color: #888;
+        font-weight: 300;
+        max-width: 280px;
+        line-height: 1.6;
+      }
+
+      .order-total {
+        font-weight: 600;
+        font-size: 14px;
+      }
+
+      .order-waktu {
+        font-size: 12px;
+        color: #bbb;
+        font-weight: 300;
+      }
+
+      /* STATUS BADGE */
+      .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 12px;
+        border-radius: 100px;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+        border: none;
+        font-family: 'Inter', sans-serif;
+      }
+
+      .status-pending {
+        background: #fff8e6;
+        color: #b7791f;
+      }
+
+      .status-diproses {
+        background: #e6f0ff;
+        color: #2b6cb0;
+      }
+
+      .status-selesai {
+        background: #e6f4ea;
+        color: #2d6a4f;
+      }
+
+      .status-dibatalkan {
+        background: #ffe6e6;
+        color: #c53030;
+      }
+
+      /* ACTION */
+      .action-wrap {
+        display: flex;
+        gap: 8px;
+      }
+
+      .btn-status {
+        background: #f5f5f5;
+        border: none;
+        border-radius: 8px;
+        padding: 6px 12px;
+        font-size: 12px;
+        font-weight: 500;
+        color: #555;
+        cursor: pointer;
+        font-family: 'Inter', sans-serif;
+        transition: all 0.2s;
+      }
+
+      .btn-status:hover {
+        background: #1a1a1a;
+        color: white;
+      }
+
+      .btn-hapus {
+        background: #fff0f0;
+        border: none;
+        border-radius: 8px;
+        padding: 6px 12px;
+        font-size: 12px;
+        font-weight: 500;
+        color: #c53030;
+        cursor: pointer;
+        font-family: 'Inter', sans-serif;
+        transition: all 0.2s;
+      }
+
+      .btn-hapus:hover {
+        background: #c53030;
+        color: white;
+      }
+
+      /* EMPTY */
+      .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: #bbb;
+      }
+
+      .empty-state p {
+        font-family: 'Fraunces', serif;
+        font-size: 20px;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 8px;
+      }
+
+      .empty-state span {
+        font-size: 13px;
+        font-weight: 300;
+      }
+
+      /* LOADING */
+      .loading-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: #bbb;
+        font-size: 14px;
+        font-weight: 300;
+      }
+
+      /* TOAST */
+      #toast-dashboard {
+        position: fixed;
+        bottom: 32px;
+        right: 32px;
+        background: #1a1a1a;
+        color: white;
+        padding: 14px 22px;
+        border-radius: 100px;
+        font-size: 13px;
+        font-family: 'Inter', sans-serif;
+        z-index: 9999;
+        opacity: 0;
+        transform: translateY(12px);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+      }
+
+      /* DISKON */
+      .diskon-badge {
+        font-size: 11px;
+        color: #2d6a4f;
+        background: #e6f4ea;
+        padding: 2px 8px;
+        border-radius: 100px;
+        margin-left: 6px;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+
+    <nav class="navbar">
+      <div class="navbar-logo">goffe<span>.</span> <span style="color:#555;font-family:'Inter',sans-serif;font-size:14px;font-weight:400;margin-left:8px;">Dashboard</span></div>
+      <div class="navbar-badge">🟢 Server Online</div>
+    </nav>
+
+    <div class="main">
+
+      <!-- STATS -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-card-label">Total Pesanan</div>
+          <div class="stat-card-num" id="stat-total">0</div>
+          <div class="stat-card-sub">Semua waktu</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Pending</div>
+          <div class="stat-card-num" id="stat-pending">0</div>
+          <div class="stat-card-sub">Menunggu diproses</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Selesai</div>
+          <div class="stat-card-num" id="stat-selesai">0</div>
+          <div class="stat-card-sub">Pesanan selesai</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Pendapatan</div>
+          <div class="stat-card-num" id="stat-pendapatan">Rp 0</div>
+          <div class="stat-card-sub">Total semua pesanan</div>
+        </div>
+      </div>
+
+      <!-- PESANAN -->
+      <div class="section-header">
+        <div class="section-title">Daftar Pesanan</div>
+        <button class="btn-refresh" onclick="loadPesanan()">🔄 Refresh</button>
+      </div>
+
+      <div class="filter-wrap">
+        <button class="filter-btn aktif" onclick="filterStatus('semua', this)">Semua</button>
+        <button class="filter-btn" onclick="filterStatus('pending', this)">⏳ Pending</button>
+        <button class="filter-btn" onclick="filterStatus('diproses', this)">🔄 Diproses</button>
+        <button class="filter-btn" onclick="filterStatus('selesai', this)">✅ Selesai</button>
+        <button class="filter-btn" onclick="filterStatus('dibatalkan', this)">❌ Dibatalkan</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Waktu</th>
+              <th>Items</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tabel-pesanan">
+            <tr>
+              <td colspan="6">
+                <div class="loading-state">⏳ Memuat data pesanan...</div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <div id="toast-dashboard"></div>
+
+    <script>
+      let semuaPesanan = []
+      let filterAktif = 'semua'
+
+      // LOAD PESANAN
+      function loadPesanan() {
+        const tbody = document.getElementById('tabel-pesanan')
+        tbody.innerHTML = '<tr><td colspan="6"><div class="loading-state">⏳ Memuat data...</div></td></tr>'
+
+        fetch('http://localhost:3001/api/pesanan')
+          .then(function(res) { return res.json() })
+          .then(function(data) {
+            semuaPesanan = data.data
+            updateStats()
+            renderTabel(semuaPesanan)
+          })
+          .catch(function(err) {
+            tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><p>❌ Gagal memuat data</p><span>Pastikan server backend jalan!</span></div></td></tr>'
+          })
+      }
+
+      // UPDATE STATS
+      function updateStats() {
+        const total = semuaPesanan.length
+        const pending = semuaPesanan.filter(p => p.status === 'pending').length
+        const selesai = semuaPesanan.filter(p => p.status === 'selesai').length
+        const pendapatan = semuaPesanan.reduce(function(acc, p) {
+          return acc + (p.status !== 'dibatalkan' ? p.total : 0)
+        }, 0)
+
+        document.getElementById('stat-total').innerHTML = total
+        document.getElementById('stat-pending').innerHTML = pending
+        document.getElementById('stat-selesai').innerHTML = selesai
+        document.getElementById('stat-pendapatan').innerHTML = 'Rp ' + pendapatan.toLocaleString()
+      }
+
+      // RENDER TABEL
+      function renderTabel(data) {
+        const tbody = document.getElementById('tabel-pesanan')
+
+        if (data.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><p>☕ Belum ada pesanan</p><span>Pesanan akan muncul di sini</span></div></td></tr>'
+          return
+        }
+
+        let html = ''
+        data.forEach(function(p) {
+          const waktu = new Date(p.waktu).toLocaleString('id-ID', {
+            day: 'numeric', month: 'short', year: 'numeric',
+            hour: '2-digit', minute: '2-digit'
+          })
+
+          const diskonHtml = p.diskon > 0
+            ? `<span class="diskon-badge">-Rp ${Number(p.diskon).toLocaleString()}</span>`
+            : ''
+
+          const statusClass = 'status-' + p.status
+          const statusLabel = {
+            pending: '⏳ Pending',
+            diproses: '🔄 Diproses',
+            selesai: '✅ Selesai',
+            dibatalkan: '❌ Dibatalkan'
+          }[p.status] || p.status
+
+          html += `
+            <tr id="row-${p.id}">
+              <td><div class="order-id">#${p.id}</div></td>
+              <td><div class="order-waktu">${waktu}</div></td>
+              <td><div class="order-items">${p.items || '-'}</div></td>
+              <td>
+                <div class="order-total">Rp ${Number(p.total).toLocaleString()}</div>
+                ${diskonHtml}
+              </td>
+              <td>
+                <span class="status-badge ${statusClass}">${statusLabel}</span>
+              </td>
+              <td>
+                <div class="action-wrap">
+                  <select class="btn-status" onchange="updateStatus(${p.id}, this.value)">
+                    <option value="">Ubah status</option>
+                    <option value="pending">⏳ Pending</option>
+                    <option value="diproses">🔄 Diproses</option>
+                    <option value="selesai">✅ Selesai</option>
+                    <option value="dibatalkan">❌ Dibatalkan</option>
+                  </select>
+                  <button class="btn-hapus" onclick="hapusPesanan(${p.id})">🗑️</button>
+                </div>
+              </td>
+            </tr>
+          `
+        })
+        tbody.innerHTML = html
+      }
+
+      // FILTER STATUS
+      function filterStatus(status, btn) {
+        filterAktif = status
+        document.querySelectorAll('.filter-btn').forEach(function(b) {
+          b.classList.remove('aktif')
+        })
+        btn.classList.add('aktif')
+
+        if (status === 'semua') {
+          renderTabel(semuaPesanan)
+        } else {
+          renderTabel(semuaPesanan.filter(function(p) { return p.status === status }))
+        }
+      }
+
+      // UPDATE STATUS
+      function updateStatus(id, status) {
+        if (!status) return
+
+        fetch('http://localhost:3001/api/pesanan/' + id + '/status', {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: status })
+        })
+        .then(function(res) { return res.json() })
+        .then(function(data) {
+          if (data.success) {
+            tampilToast('✅ Status pesanan #' + id + ' diupdate!')
+            loadPesanan()
+          }
+        })
+        .catch(function() {
+          tampilToast('❌ Gagal update status!')
+        })
+      }
+
+      // HAPUS PESANAN
+      function hapusPesanan(id) {
+        if (!confirm('Yakin mau hapus pesanan #' + id + '?')) return
+
+        fetch('http://localhost:3001/api/pesanan/' + id, {
+          method: 'DELETE'
+        })
+        .then(function(res) { return res.json() })
+        .then(function(data) {
+          if (data.success) {
+            tampilToast('🗑️ Pesanan #' + id + ' dihapus!')
+            loadPesanan()
+          }
+        })
+        .catch(function() {
+          tampilToast('❌ Gagal hapus pesanan!')
+        })
+      }
+
+      // TOAST
+      function tampilToast(pesan) {
+        const toast = document.getElementById('toast-dashboard')
+        toast.innerHTML = pesan
+        toast.style.opacity = '1'
+        toast.style.transform = 'translateY(0)'
+        setTimeout(function() {
+          toast.style.opacity = '0'
+          toast.style.transform = 'translateY(12px)'
+        }, 2500)
+      }
+
+      // AUTO REFRESH setiap 30 detik
+      loadPesanan()
+      setInterval(loadPesanan, 30000)
+    </script>
+
+  </body>
+</html>

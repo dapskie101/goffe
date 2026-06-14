@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Goffe — Specialty Coffee</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,300;1,9..144,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+
+<!-- LOADING SCREEN -->
+<div id="loading-screen">
+  <div class="loading-inner">
+    <div class="loading-logo">goffe<span>.</span></div>
+    <div class="loading-bar"><div class="loading-fill"></div></div>
+    <div class="loading-text">Brewing your experience...</div>
+  </div>
+</div>
+
+    <nav class="navbar">
+      <button class="btn-hamburger" onclick="bukaMenu()">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="navbar-logo">goffe<span>.</span></div>
+      <button id="dark-mode-btn" onclick="toggleDarkMode()" style="background:none;border:1px solid #f0f0f0;border-radius:100px;padding:8px 14px;font-size:16px;cursor:pointer;transition:all 0.2s;">🌙</button>
+      <button class="navbar-cart" onclick="bukaKeranjang()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <div class="cart-count" id="cart-count">0</div>
+      </button>
+    </nav>
+
+    <div class="sidebar-overlay" id="overlay" onclick="tutupMenu()"></div>
+    <!-- CART PANEL -->
+<div class="cart-overlay" id="cart-overlay" onclick="tutupKeranjang()"></div>
+<div class="cart-panel" id="cart-panel">
+  <div class="cart-header">
+    <h3>Your Order</h3>
+    <button class="cart-close" onclick="tutupKeranjang()">✕</button>
+  </div>
+  <div class="cart-body" id="cart-body">
+    <div class="cart-empty">
+      <div class="cart-empty-icon">☕</div>
+      <p>Your cart is empty</p>
+      <span>Add something delicious!</span>
+    </div>
+  </div>
+  <div class="cart-footer" id="cart-footer">
+  <div class="promo-input-wrap">
+    <input type="text" id="promo-input" placeholder="Punya kode promo?" class="promo-input">
+    <button onclick="pakaiPromo()" class="promo-apply-btn">Apply</button>
+  </div>
+  <div id="promo-status"></div>
+  <div class="cart-total-row">
+    <span>Total</span>
+    <span class="cart-total-harga" id="cart-total">Rp 0</span>
+  </div>
+    <button class="cart-btn-order" id="cart-btn-order" disabled onclick="orderSekarang()">
+      Place Order
+    </button>
+    <button class="cart-btn-clear" onclick="reset()">Clear all</button>
+  </div>
+</div>
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">goffe<span>.</span></div>
+        <button class="sidebar-close" onclick="tutupMenu()">✕</button>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" onclick="bukaHalaman('about'); tutupMenu()"><span class="nav-icon">01</span> About</a>
+        <a href="#" onclick="bukaHalaman('menu'); tutupMenu()"><span class="nav-icon">02</span> Menu</a>
+        <a href="#" onclick="bukaHalaman('store'); tutupMenu()"><span class="nav-icon">03</span> Store</a>
+        <a href="#" onclick="bukaHalaman('promo'); tutupMenu()"><span class="nav-icon">04</span> Promo 🔥</a>
+        <a href="#" onclick="bukaHalaman('career'); tutupMenu()"><span class="nav-icon">05</span> Career</a>
+        <a href="#" onclick="bukaHalaman('contact'); tutupMenu()"><span class="nav-icon">06</span> Contact Us</a>
+      </nav>
+      <div class="sidebar-footer">
+        <p>© 2024 Goffe Coffee</p>
+        <p>Specialty Coffee Indonesia</p>
+      </div>
+    </div>
+
+    <!-- HOME -->
+    <div id="page-home">
+
+      <section class="hero">
+        <div class="hero-content">
+          <div class="hero-tag">
+            <span class="hero-tag-dot"></span>
+            Est. 2024 — Jakarta, Indonesia
+          </div>
+          <h1>
+            <span class="hero-line" id="hl1">Coffee that</span>
+            <span class="hero-line italic" id="hl2">moves you.</span>
+          </h1>
+          <p class="hero-desc" id="hero-desc">Specialty coffee crafted with precision, served with purpose. Every cup tells a story of passion and craft.</p>
+          <div class="hero-actions" id="hero-actions">
+            <button class="btn-primary" onclick="bukaHalaman('menu')">Order Now ↗</button>
+            <button class="btn-secondary" onclick="bukaHalaman('store')">Find Store</button>
+          </div>
+          <div class="hero-numbers">
+            <div class="hero-num"><span>200+</span><p>Stores</p></div>
+            <div class="hero-num-divider"></div>
+            <div class="hero-num"><span>5M+</span><p>Cups</p></div>
+            <div class="hero-num-divider"></div>
+            <div class="hero-num"><span>50+</span><p>Cities</p></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-img-wrap">
+            <div class="hero-img-circle">☕</div>
+            <div class="hero-ring ring-1"></div>
+            <div class="hero-ring ring-2"></div>
+            <div class="hero-badge-float badge-1">Single Origin</div>
+            <div class="hero-badge-float badge-2">Fresh Roasted ✦</div>
+            <div class="hero-badge-float badge-3">Est. 2024</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="marquee-wrap">
+        <div class="marquee">
+          <span>Specialty Coffee</span><span class="dot"> · </span>
+          <span>Single Origin</span><span class="dot"> · </span>
+          <span>Fresh Roasted</span><span class="dot"> · </span>
+          <span>Made With Love</span><span class="dot"> · </span>
+          <span>Est. 2024</span><span class="dot"> · </span>
+          <span>Jakarta Indonesia</span><span class="dot"> · </span>
+          <span>Specialty Coffee</span><span class="dot"> · </span>
+          <span>Single Origin</span><span class="dot"> · </span>
+          <span>Fresh Roasted</span><span class="dot"> · </span>
+          <span>Made With Love</span><span class="dot"> · </span>
+          <span>Est. 2024</span><span class="dot"> · </span>
+          <span>Jakarta Indonesia</span><span class="dot"> · </span>
+        </div>
+      </div>
+
+      <section class="feature-section">
+        <div class="feature-grid">
+          <div class="feature-card fade-up" onclick="bukaHalaman('menu')">
+            <div class="feature-icon">☕</div>
+            <div class="feature-title">Our Menu</div>
+            <div class="feature-desc">From espresso to cold brew — explore our full range of specialty drinks.</div>
+            <div class="feature-arrow">→</div>
+          </div>
+          <div class="feature-card fade-up" onclick="bukaHalaman('store')">
+            <div class="feature-icon">📍</div>
+            <div class="feature-title">Find Store</div>
+            <div class="feature-desc">200+ locations across Indonesia. There's always a Goffe near you.</div>
+            <div class="feature-arrow">→</div>
+          </div>
+          <div class="feature-card fade-up" onclick="bukaHalaman('about')">
+            <div class="feature-icon">🌿</div>
+            <div class="feature-title">Our Story</div>
+            <div class="feature-desc">Born from a passion for great coffee and a mission to share it with everyone.</div>
+            <div class="feature-arrow">→</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-section">
+        <div class="about-left fade-up">
+          <div class="section-tag">About Us</div>
+          <h2>More than just a cup of coffee.</h2>
+          <button class="btn-primary" style="margin-top:32px" onclick="bukaHalaman('about')">Read Our Story →</button>
+        </div>
+        <div class="about-right fade-up">
+          <p>Goffe Coffee was born from a simple belief — that great coffee should be accessible to everyone. We source the finest beans from across the Indonesian archipelago, roast them with care, and serve them with pride.</p>
+          <p>From our first store in Jakarta to hundreds of locations across Indonesia, our mission remains the same: to create moments worth savoring.</p>
+          <div class="about-stats">
+            <div class="stat-num counter" data-target="200" data-suffix="+">0+</div>
+            <div class="stat-label">Stores</div>
+            <div class="stat-num counter" data-target="5000000" data-suffix="+">0+</div>
+            <div class="stat-label">Cups Served</div>
+            <div class="stat-num counter" data-target="50" data-suffix="+">0+</div>
+            <div class="stat-label">Cities</div>
+        </div>
+      </section>
+
+      <section class="quote-section">
+        <div class="quote-inner">
+          <div class="quote-mark">"</div>
+          <p>Every great day starts with a great cup of coffee. We're here to make sure yours is extraordinary.</p>
+          <div class="quote-author">— Goffe Coffee, 2024</div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <div class="footer-logo">goffe<span>.</span></div>
+            <p>Specialty coffee for everyone, everywhere in Indonesia.</p>
+          </div>
+          <div class="footer-links">
+            <div class="footer-col">
+              <div class="footer-col-title">Company</div>
+              <a href="#" onclick="bukaHalaman('about')">About Us</a>
+              <a href="#" onclick="bukaHalaman('career')">Career</a>
+              <a href="#">News</a>
+              <a href="#">Investors</a>
+            </div>
+            <div class="footer-col">
+              <div class="footer-col-title">Visit</div>
+              <a href="#" onclick="bukaHalaman('store')">Find Store</a>
+              <a href="#" onclick="bukaHalaman('menu')">Menu</a>
+              <a href="#">Collaboration</a>
+              <a href="#" onclick="bukaHalaman('contact')">Contact Us</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2024 Goffe Coffee. All rights reserved.</p>
+          <div class="footer-socmed">
+            <a href="#">Instagram</a>
+            <a href="#">Twitter</a>
+            <a href="#">LinkedIn</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- MENU -->
+    <div id="page-menu" class="page-hidden">
+      <div class="inner-page">
+        <button class="btn-back" onclick="bukaHalaman('home')">← Back</button>
+        <div class="section-tag">Our Menu</div>
+        <h2 class="inner-title">Pick your perfect cup.</h2>
+
+        <!-- SEARCH BAR -->
+    <div class="search-wrap">
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" placeholder="Search menu..." oninput="searchMenu(this.value)" class="search-input">
+      </div>
+    </div>
+        
+        <div class="menu-tabs">
+          <button class="menu-tab aktif-tab" onclick="gantiTab('coffee', this)">☕ Coffee</button>
+          <button class="menu-tab" onclick="gantiTab('noncoffee', this)">🍵 Non Coffee</button>
+          <button class="menu-tab" onclick="gantiTab('bakery', this)">🥐 Bakery</button>
+        </div>
+
+        <!-- COFFEE -->
+        <div class="menu-list" id="tab-coffee">
+          <div class="menu-item-row" onclick="bukaDetailMenu('Espresso')">
+            <img src="https://images.unsplash.com/photo-1espresso-fix?w=200&h=200&fit=crop" 
+                 onerror="this.src='https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=200&h=200&fit=crop'"
+                 alt="Espresso" class="menu-img">
+            <div class="menu-item-info">
+              <div class="menu-item-badge">Best Seller</div>
+              <div class="menu-item-nama">Espresso</div>
+              <div class="menu-item-desc">Pure, bold & intense. Single origin Flores beans, extracted to perfection in a 25-second pull.</div>
+              <div class="menu-item-bottom">
+                <div class="menu-item-harga">Rp 22.000</div>
+                <button class="btn-add" onclick="bukaDetailMenu('Espresso')">+ Add</button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item-row" onclick="bukaDetailMenu('Cappuccino')">
+            <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?w=200&h=200&fit=crop" alt="Cappuccino" class="menu-img">
+            <div class="menu-item-info">
+              <div class="menu-item-badge">Popular</div>
+              <div class="menu-item-nama">Cappuccino</div>
+              <div class="menu-item-desc">Equal parts espresso, steamed milk & thick velvety foam. The classic done right.</div>
+              <div class="menu-item-bottom">
+                <div class="menu-item-harga">Rp 28.000</div>
+                <button class="btn-add" onclick="bukaDetailMenu('Cappuccino')">+ Add</button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item-row" onclick="bukaDetailMenu('Americano')">
+            <img src="https://images.unsplash.com/photo-1580933073521-dc49ac0d4e6a?w=200&h=200&fit=crop" alt="Americano" class="menu-img">
+            <div class="menu-item-info">
+              <div class="menu-item-badge"></div>
+              <div class="menu-item-nama">Americano</div>
+              <div class="menu-item-desc">Double espresso diluted with hot water. Clean, smooth and endlessly drinkable.</div>
+              <div class="menu-item-bottom">
+                <div class="menu-item-harga">Rp 24.000</div>
+                <button class="btn-add" onclick="bukaDetailMenu('Americano')">+ Add</button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item-row" onclick="bukaDetailMenu('Iced Latte')">
+            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=200&h=200&fit=crop" alt="Iced Latte" class="menu-img">
+            <div class="menu-item-info">
+              <div class="menu-item-badge">New</div>
+              <div class="menu-item-nama">Iced Latte</div>
+              <div class="menu-item-desc">Espresso pulled fresh over ice, topped with cold milk. Smooth, silky & refreshing.</div>
+              <div class="menu-item-bottom">
+                <div class="menu-item-harga">Rp 32.000</div>
+                <button class="btn-add" onclick="bukaDetailMenu('Iced Latte')">+ Add</button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item-row" onclick="bukaDetailMenu('V60 Pour Over')">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=200&h=200&fit=crop" alt="V60" class="menu-img">
+            <div class="menu-item-info">
+              <div class="menu-item-badge">Specialty</div>
+              <div class="menu-item-nama">V60 Pour Over</div>
+              <div class="menu-item-desc">Hand-poured with precision. Bright, fruity & floral notes that change with every origin.</div>
+              <div class="menu-item-bottom">
+                <div class="menu-item-harga">Rp 38.000</div>
+                <button class="btn-add" onclick="bukaDetailMenu('V60 Pour Over')">+ Add</button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item-row" onclick="bukaDetailMenu('Cold Brew')">
+            <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=200&h=200&fit=crop" alt="Cold Brew" class="menu-img">
+            <div class="menu-item-info">
+              <div class="menu-item-badge">Favorite</div>
+              <div class="menu-item-nama">Cold Brew</div>
+              <div class="menu-item-desc">Steeped 18 hours in cold water. Naturally sweet, low acid & dangerously smooth.</div>
+              <div class="menu-item-bottom">
+                <div class="menu-item-harga">Rp 35.000</div>
+                <button class="btn-add" onclick="bukaDetailMenu('Cold Brew')">+ Add</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- NON COFFEE -->
+        <div class="menu-list page-hidden" id="tab-noncoffee">
+          <div class="menu-item-row" onclick="bukaDetailMenu('Matcha Latte')">
+            <img src="https://images.unsplash.com/photo-1536256263959-770b48d82b0a?w=200&h=200&fit=crop" alt="Matcha Latte" class="menu-img">
+            <div class="menu-item-info">
+              <div class="menu-item-badge">Favorite</div>
+              <div class="menu-item-nama">Matcha Latte</div>
+              <div class="menu-item-desc">Ceremonial grade matcha whisked into steamed oat milk. Earthy, calming & beautifully green.</div>
+              <div class="menu-item-bottom">
+                <div class="menu-item-harga">Rp 35.000</div>
+                <button class="btn-add" onclick="bukaDetailMenu('Matcha Latte')">+ Add</button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item-row" onclick="bukaDetailMenu('Darl Chocolate')">
+            <img src="https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=200&h=200&fit=crop" alt="Dark Chocolate" class="menu-img">
+            <div class="menu-item-info">
+              <div class="menu-item-badge">Popular</div>
+              <div class="menu-item-nama">Dark Chocolate</div>
+              <div class="menu-item-desc">Rich Belgian dark chocolate melted into steamed milk. Deeply indulgent & comforting.</div>
+              <div class="menu-item-bottom">
+                <div class="menu-item-harga">Rp 32.000</div>
+                <button class="btn-add" onclick="bukaDetailMenu('Dark Chocolate')">+ Add</button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item-row" onclick="bukaDetailMenu('Taro Latte')">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=200&h=200&fit=crop" alt="Taro Latte" class="menu-img">
+            <div class="menu-item-info">
+              <div class="menu-item-badge">New</div>
+              <div class="menu-item-nama">Taro Latte</div>
+              <div class="menu-item-desc">Creamy purple taro root blended with fresh milk. Sweet, nutty & visually stunning.</div>
+              <div class="menu-item-bottom">
+                <div class="menu-item-harga">Rp 35.000</div>
+                <button class="btn-add" onclick="bukaDetailMenu('Taro Latte')">+ Add</button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item-row" onclick="bukaDetailMenu('Brown Sugar Milk')">
+            <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=200&h=200&fit=crop" alt="Brown Sugar Milk" class="menu-img">
+            <div class="menu-item-info">
+              <div class="menu-item-badge">Best Seller</div>
+              <div class="menu-item-nama">Brown Sugar Milk</div>
+              <div class="menu-item-desc">Cold fresh milk swirled with homemade brown sugar syrup. Sweet, rich & satisfying.</div>
+              <div class="menu-item-bottom">
+                <div class="menu-item-harga">Rp 30.000</div>
+                <button class="btn-add" onclick="bukaDetailMenu('Brown Sugar Milk')">+ Add</button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item-row" onclick="bukaDetailMenu('Iced Lemon Tea')">
+            <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=200&h=200&fit=crop" alt="Iced Lemon Tea" class="menu-img">
+            <div class="menu-item-info">
+              <div class="menu-item-badge"></div>
+              <div class="menu-item-nama">Iced Lemon Tea</div>
+              <div class="menu-item-desc">Freshly brewed Ceylon black tea with squeezed lemon over ice. Crisp & refreshing.</div>
+              <div class="menu-item-bottom">
+                <div class="menu-item-harga">Rp 25.000</div>
+                <button class="btn-add" onclick="bukaDetailMenu('Iced Lemon Tea')">+ Add</button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item-row" onclick="bukaDetailMenu('Strawberry Milk')">
+            <img src="https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=200&h=200&fit=crop" alt="Strawberry Milk" class="menu-img">
+            <div class="menu-item-info">
+              <div class="menu-item-badge"></div>
+              <div class="menu-item-nama">Strawberry Milk</div>
+              <div class="menu-item-desc">Fresh strawberry puree blended with cold fresh milk. Fruity, sweet & delightful.</div>
+              <div class="menu-item-bottom">
+                <div class="menu-item-harga">Rp 30.000</div>
+                <button class="btn-add" onclick="bukaDetailMenu('Strawberry Milk')">+ Add</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BAKERY -->
+        <div class="menu-list page-hidden" id="tab-bakery">
+          <div class="menu-item-row" onclick="bukaDetailMenu('Butter Croissant')">
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=200&h=200&fit=crop" alt="Croissant" class="menu-img">
+            <div class="menu-item-info">
+              <div class="menu-item-badge">Best Seller</div>
+              <div class="menu-item-nama">Butter Croissant</div>
+              <div class="menu-item-desc">Laminated dough baked fresh every morning. Buttery, flaky layers that shatter perfectly.</div>
+              <div class="menu-item-bottom">
+                <div class="menu-item-harga">Rp 32.000</div>
+                <button class="btn-add" onclick="bukaDetailMenu('Butter Croissant')">+ Add</button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item-row" onclick="bukaDetailMenu('Banana Cake')">
+            <img src="https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?w=200&h=200&fit=crop" alt="Banana Cake" class="menu-img">
+            <div class="menu-item-info">
+              <div class="menu-item-badge">Favorite</div>
+              <div class="menu-item-nama">Banana Cake</div>
+              <div class="menu-item-desc">Baked daily with overripe bananas for maximum sweetness. Moist, dense & deeply satisfying.</div>
+              <div class="menu-item-bottom">
+                <div class="menu-item-harga">Rp 28.000</div>
+                <button class="btn-add" onclick="bukaDetailMenu('Banana Cake')">+ Add</button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item-row" onclick="bukaDetailMenu('Cheese Toast')">
+            <img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=200&h=200&fit=crop" alt="Cheese Toast" class="menu-img">
+            <div class="menu-item-info">
+              <div class="menu-item-badge">New</div>
+              <div class="menu-item-nama">Cheese Toast</div>
+              <div class="menu-item-desc">Thick sourdough bread toasted golden, topped with melted aged cheddar. Warm & savory.</div>
+              <div class="menu-item-bottom">
+                <div class="menu-item-harga">Rp 35.000</div>
+                <button class="btn-add" onclick="bukaDetailMenu('Cheese Toast')">+ Add</button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item-row" onclick="bukaDetailMenu('Blueberry Muffin')">
+            <img src="https://images.unsplash.com/photo-1607958996333-41aef7caefaa?w=200&h=200&fit=crop" alt="Blueberry Muffin" class="menu-img">
+            <div class="menu-item-info">
+              <div class="menu-item-badge"></div>
+              <div class="menu-item-nama">Blueberry Muffin</div>
+              <div class="menu-item-desc">Tall, domed muffin packed with fresh blueberries & lemon zest. A perfect morning treat.</div>
+              <div class="menu-item-bottom">
+                <div class="menu-item-harga">Rp 28.000</div>
+                <button class="btn-add" onclick="bukaDetailMenu('Blueberry Muffin')">+ Add</button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item-row" onclick="bukaDetailMenu('Club Sandwich')">
+            <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=200&h=200&fit=crop" alt="Club Sandwich" class="menu-img">
+            <div class="menu-item-info">
+              <div class="menu-item-badge">Popular</div>
+              <div class="menu-item-nama">Club Sandwich</div>
+              <div class="menu-item-desc">Triple-decker with grilled chicken, egg, fresh tomato & lettuce on sourdough. Filling & fresh.</div>
+              <div class="menu-item-bottom">
+                <div class="menu-item-harga">Rp 45.000</div>
+                <button class="btn-add" onclick="bukaDetailMenu('Club Sandwich')">+ Add</button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item-row" onclick="bukaDetailMenu('Choco Cookies')">
+            <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=200&h=200&fit=crop" alt="Cookies" class="menu-img">
+            <div class="menu-item-info">
+              <div class="menu-item-badge"></div>
+              <div class="menu-item-nama">Choco Cookies</div>
+              <div class="menu-item-desc">Brown butter cookies loaded with 70% dark chocolate chunks. Crispy edges, chewy center.</div>
+              <div class="menu-item-bottom">
+                <div class="menu-item-harga">Rp 22.000</div>
+                <button class="btn-add" onclick="bukaDetailMenu('Choco Cookies')">+ Add</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="order-box" id="order-box">
+          <div class="order-header">
+            <h3>Your Order</h3>
+            <button class="btn-clear" onclick="reset()">Clear all</button>
+          </div>
+          <div id="order-content">
+            <div class="order-empty">No items yet — start ordering! ☕</div>
+          </div>
+          <div class="order-footer">
+            <div class="order-total-row">
+              <span class="order-total-label">Total</span>
+              <span class="order-total-harga" id="total">Rp 0</span>
+            </div>
+            <button class="btn-order" id="btn-order" disabled onclick="orderSekarang()">Place Order</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <div id="page-about" class="page-hidden">
+      <div class="inner-page">
+        <button class="btn-back" onclick="bukaHalaman('home')">← Back</button>
+        <div class="section-tag">About Us</div>
+        <h2 class="inner-title">We're Goffe — and we take coffee seriously.</h2>
+        <div class="about-blocks">
+          <div class="about-block">
+            <div class="about-block-num">01</div>
+            <div class="about-block-content">
+              <div class="about-block-title">How it started</div>
+              <p>Goffe was born in 2024 from a late-night conversation between two coffee lovers who believed that great specialty coffee shouldn't be reserved for the elite. Armed with passion, a secondhand espresso machine, and a tiny space in South Jakarta — we started brewing.</p>
+              <p>What began as a single kiosk quickly grew into something bigger than we ever imagined. Word spread. People came back. And kept coming back.</p>
+            </div>
+          </div>
+          <div class="about-block">
+            <div class="about-block-num">02</div>
+            <div class="about-block-content">
+              <div class="about-block-title">What we believe</div>
+              <p>We believe coffee is more than a drink — it's a ritual, a moment of pause in a busy day, a reason to slow down and be present. Every cup we serve is crafted with that intention: to give you a moment that's truly yours.</p>
+              <p>We source only single-origin beans from farmers across the Indonesian archipelago — from the volcanic highlands of Flores to the lush forests of Aceh — because we believe great coffee starts at the source.</p>
+            </div>
+          </div>
+          <div class="about-block">
+            <div class="about-block-num">03</div>
+            <div class="about-block-content">
+              <div class="about-block-title">How we work</div>
+              <p>Every batch of beans is carefully roasted in small quantities to preserve the unique flavor profile of each origin. Our baristas are trained not just to brew coffee, but to understand it — the chemistry, the craft, the story behind every cup.</p>
+              <p>We obsess over the details so you don't have to. Water temperature, grind size, extraction time — everything is dialed in so that your first sip is always perfect.</p>
+            </div>
+          </div>
+          <div class="about-block">
+            <div class="about-block-num">04</div>
+            <div class="about-block-content">
+              <div class="about-block-title">Where we're going</div>
+              <p>From one kiosk to 200+ locations across 50 cities — our growth has been humbling. But we haven't forgotten where we started. As we expand, our commitment remains the same: to make every single cup as good as the very first one we ever made.</p>
+              <p>We're just getting started. And we're glad you're here for it.</p>
+            </div>
+          </div>
+        </div>
+        <div class="about-stats-big">
+          <div class="stat-big"><div class="stat-big-num">200+</div><div class="stat-big-label">Stores across Indonesia</div></div>
+          <div class="stat-big"><div class="stat-big-num">5M+</div><div class="stat-big-label">Cups served & counting</div></div>
+          <div class="stat-big"><div class="stat-big-num">50+</div><div class="stat-big-label">Cities & growing</div></div>
+          <div class="stat-big"><div class="stat-big-num">12+</div><div class="stat-big-label">Coffee origins sourced</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROMO -->
+<div id="page-promo" class="page-hidden">
+  <div class="inner-page">
+    <button class="btn-back" onclick="bukaHalaman('home')">← Back</button>
+    <div class="section-tag">Special Offers</div>
+    <h2 class="inner-title">Deals made for you.</h2>
+
+    <div class="promo-grid">
+
+      <div class="promo-card promo-featured">
+        <div class="promo-tag">🔥 Today Only</div>
+        <div class="promo-emoji">☕</div>
+        <div class="promo-title">Buy 2 Get 1 Free</div>
+        <div class="promo-desc">Order any 2 drinks and get the cheapest one for free. Valid for all coffee & non-coffee menu.</div>
+        <div class="promo-countdown" id="countdown"></div>
+        <div class="promo-code-wrap">
+          <div class="promo-code-label">Use code</div>
+          <div class="promo-code" onclick="copyKode('GOFFE2GET1')">
+            GOFFE2GET1
+            <span class="promo-copy">Copy</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="promo-card">
+        <div class="promo-tag">🆕 New Member</div>
+        <div class="promo-emoji">🎉</div>
+        <div class="promo-title">20% Off First Order</div>
+        <div class="promo-desc">New to Goffe? Get 20% off your very first order. No minimum purchase required.</div>
+        <div class="promo-code-wrap">
+          <div class="promo-code-label">Use code</div>
+          <div class="promo-code" onclick="copyKode('NEWGOFFE20')">
+            NEWGOFFE20
+            <span class="promo-copy">Copy</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="promo-card">
+        <div class="promo-tag">☀️ Morning Deal</div>
+        <div class="promo-emoji">🌅</div>
+        <div class="promo-title">Early Bird Special</div>
+        <div class="promo-desc">Order before 9AM and get any espresso-based drink for only Rp 15.000. Start your day right!</div>
+        <div class="promo-code-wrap">
+          <div class="promo-code-label">Use code</div>
+          <div class="promo-code" onclick="copyKode('EARLYGOFFE')">
+            EARLYGOFFE
+            <span class="promo-copy">Copy</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="promo-card">
+        <div class="promo-tag">👥 Group Order</div>
+        <div class="promo-emoji">🤝</div>
+        <div class="promo-title">Group of 5, Save 25%</div>
+        <div class="promo-desc">Ordering for your team or group? Get 25% off when you order 5 or more items in one transaction.</div>
+        <div class="promo-code-wrap">
+          <div class="promo-code-label">Use code</div>
+          <div class="promo-code" onclick="copyKode('GOFFEGROUP')">
+            GOFFEGROUP
+            <span class="promo-copy">Copy</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="promo-card">
+        <div class="promo-tag">🥐 Bundling</div>
+        <div class="promo-emoji">☕🥐</div>
+        <div class="promo-title">Coffee + Pastry Bundle</div>
+        <div class="promo-desc">Get any coffee drink paired with any bakery item for only Rp 45.000. Save up to Rp 25.000!</div>
+        <div class="promo-code-wrap">
+          <div class="promo-code-label">Use code</div>
+          <div class="promo-code" onclick="copyKode('GOFFEBUNDLE')">
+            GOFFEBUNDLE
+            <span class="promo-copy">Copy</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="promo-card">
+        <div class="promo-tag">🎂 Birthday</div>
+        <div class="promo-emoji">🎁</div>
+        <div class="promo-title">Birthday Free Drink</div>
+        <div class="promo-desc">Celebrating your birthday? Show us your ID and get one free drink of your choice. Happy birthday from Goffe!</div>
+        <div class="promo-code-wrap">
+          <div class="promo-code-label">Use code</div>
+          <div class="promo-code" onclick="copyKode('HAPPYBDAY')">
+            HAPPYBDAY
+            <span class="promo-copy">Copy</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+    <!-- STORE -->
+    <div id="page-store" class="page-hidden">
+      <div class="inner-page">
+        <button class="btn-back" onclick="bukaHalaman('home')">← Back</button>
+        <div class="section-tag">Find Store</div>
+        <h2 class="inner-title">We're near you.</h2>
+        <p class="inner-desc">With 200+ stores across 50+ cities in Indonesia, there's always a Goffe nearby.</p>
+        <div class="store-list">
+          <div class="store-card"><div class="store-nama">Goffe — Sudirman</div><div class="store-alamat">Jl. Jend. Sudirman No. 28, Jakarta Pusat</div><div class="store-jam">07.00 – 22.00</div></div>
+          <div class="store-card"><div class="store-nama">Goffe — Kemang</div><div class="store-alamat">Jl. Kemang Raya No. 5, Jakarta Selatan</div><div class="store-jam">08.00 – 23.00</div></div>
+          <div class="store-card"><div class="store-nama">Goffe — BSD</div><div class="store-alamat">BSD City, Tangerang Selatan</div><div class="store-jam">08.00 – 22.00</div></div>
+          <div class="store-card"><div class="store-nama">Goffe — Bandung</div><div class="store-alamat">Jl. Braga No. 10, Bandung</div><div class="store-jam">08.00 – 22.00</div></div>
+          <div class="store-card"><div class="store-nama">Goffe — Surabaya</div><div class="store-alamat">Jl. Gubeng Raya No. 15, Surabaya</div><div class="store-jam">07.00 – 22.00</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAREER -->
+    <div id="page-career" class="page-hidden">
+      <div class="inner-page">
+        <button class="btn-back" onclick="bukaHalaman('home')">← Back</button>
+        <div class="section-tag">Career</div>
+        <h2 class="inner-title">Grow with us.</h2>
+        <p class="inner-desc">We're always looking for passionate people to join the Goffe family.</p>
+        <div class="store-list">
+          <div class="store-card"><div class="store-nama">Barista — Jakarta</div><div class="store-alamat">Full time · Multiple locations</div><div class="store-jam">Open</div></div>
+          <div class="store-card"><div class="store-nama">Frontend Developer</div><div class="store-alamat">Full time · Remote friendly</div><div class="store-jam">Open</div></div>
+          <div class="store-card"><div class="store-nama">Marketing Specialist</div><div class="store-alamat">Full time · Jakarta HQ</div><div class="store-jam">Open</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div id="page-contact" class="page-hidden">
+      <div class="inner-page">
+        <button class="btn-back" onclick="bukaHalaman('home')">← Back</button>
+        <div class="section-tag">Contact Us</div>
+        <h2 class="inner-title">We'd love to hear from you.</h2>
+        <p class="inner-desc">Have a question, feedback, or just want to say hi? Reach out anytime!</p>
+        <div class="contact-list">
+          <div class="contact-item"><div class="contact-label">Email</div><div class="contact-value">hello@goffe.id</div></div>
+          <div class="contact-item"><div class="contact-label">Instagram</div><div class="contact-value">@goffe.id</div></div>
+          <div class="contact-item"><div class="contact-label">WhatsApp</div><div class="contact-value">+62 812 3456 7890</div></div>
+          <div class="contact-item"><div class="contact-label">HQ Address</div><div class="contact-value">Jl. HR Rasuna Said, Jakarta Selatan</div></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
